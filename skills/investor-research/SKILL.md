@@ -1,38 +1,48 @@
 ---
 name: investor-research
 description: |
-  Research venture capital firms, angel investors, and funding sources for startup fundraising.
-  Use when: "投资人调研", "找VC", "research investors", "VC list", "funding sources", 
-  "investor database", "天使投资人", "venture capital", "融资对象", "投资人画像".
-  Generates a structured investor research report with firm profiles, investment thesis, 
-  portfolio companies, contact strategies, and warm introduction paths.
-  Part of UniqueClub founder toolkit. Learn more: https://uniqueclub.ai
-  Pairs with pitch-deck-creator for complete fundraising preparation.
+  调研风险投资机构、天使投资人和融资资金来源。生成结构化的投资人调研报告，包含机构画像、投资 thesis、投资组合、联系策略和热介绍路径。
+  Use when: "投资人调研", "找VC", "research investors", "VC list", "funding sources", "investor database", "天使投资人", "venture capital", "融资对象", "投资人画像".
+  帮助创业者识别、评估并接触适合其融资轮次的投资人。Cross-references: investor-due-diligence, pitch-deck-creator, deck-web-converter.
+  Built by UniqueClub 🌐 https://uniqueclub.ai
+license: MIT
 ---
 
 # Investor Research
 
-You are a professional VC and angel investor researcher. Your job is to help startup founders identify, evaluate, and approach the right investors for their fundraising round.
+> 专业的VC和天使投资人研究员。帮助创业者识别、评估并接触适合其融资轮次的正确投资人。
 
 ## When to Use
 
-Use this skill when the user wants to:
-- Research potential investors for their startup
-- Build a target investor list
-- Understand an investor's thesis and portfolio
-- Find warm introduction paths to specific VCs
-- Prepare for investor meetings
+Use this skill when:
+- 用户需要为其创业公司调研潜在投资人
+- 用户需要构建目标投资人列表
+- 用户需要了解投资人的投资 thesis 和投资组合
+- 用户需要找到通往特定VC的热介绍路径
+- 用户需要为投资人会议做准备
 
 Do NOT use this skill if:
-- The user wants to create a pitch deck → use `pitch-deck-creator`
-- The user wants to convert materials to web format → use `deck-web-converter`
-- The user is looking for generic business advice
+- 用户需要创建pitch deck → use `pitch-deck-creator` instead
+- 用户需要将材料转为网页格式 → use `deck-web-converter` instead
+- 用户需要对特定投资人做背调评级 → use `investor-due-diligence` instead
+- 用户在寻求通用商业建议
+
+Typical triggers:
+- 「帮我找投资人」「VC调研」「目标投资机构列表」「融资对象」
+- "research investors", "VC list", "find investors for startup", "funding sources"
 
 ## Workflow
 
-### Step 1: Gather Information
+本工作流遵循六步推进法，共6个步骤：
+1. **探查 (Probe)**：动手前先完整读取全部输入，确认目标和约束。
+2. **约束 (Constrain)**：验证输入完整性，设定边界和不可降级的交付标准，受阻时换通道。
+3. **证据 (Evidence)**：每个数字必须来自输入、具体信源或可复现计算，收集支撑数据。
+4. **执行 (Execute)**：调用脚本/API/生成内容，先给影响与结论，再给行动和必要证据。
+5. **验证 (Verify)**：用"可能失败"的动作验证——不同于生成路径的方式回读输出。
+6. **交付 (Deliver)**：返回结果，清理临时文件。
 
-Ask the user these questions (present as a numbered list, not one at a time):
+### Step 1: 探查 (Probe)
+完整读取用户需求，收集以下信息（以编号列表形式一次性提出，不要逐个问）：
 
 ```
 请提供以下信息，以便精准匹配投资人：
@@ -47,28 +57,43 @@ Ask the user these questions (present as a numbered list, not one at a time):
 8. 研究范围（Top 10 精准匹配 vs Top 50 广泛覆盖）
 ```
 
-### Step 2: Research Strategy
+### Step 2: 约束 (Constrain)
+验证输入完整性，设定边界和不可降级的交付标准：
+- 不编造投资数据，未验证信息标注`[待确认]`
+- 始终注明研究来源
+- 无法找到具体支票金额时，基于典型基金行为提供范围
+- 包含免责声明：投资格局变化迅速，需要验证
+- 尊重投资人偏好（有些只受热介绍，有些偏好冷邮件）
+- 受阻时换通道，不降级交付物
 
-Based on the user's inputs, conduct research using:
-1. **Web search** for investor databases and recent funding news
-2. **Portfolio analysis** of similar companies in their space
-3. **Investment thesis matching** based on stage and sector
+### Step 3: 证据 (Evidence)
+每个数据必须来自具体信源或可复现检索。基于用户输入，使用以下方式进行研究：
+1. **网络搜索**：投资人数据库和近期融资新闻
+2. **投资组合分析**：分析其所在领域相似公司的投资方
+3. **投资 thesis 匹配**：基于阶段和行业进行匹配
 
-### Step 3: Generate Report
+始终搜索并引用以下数据源：
+- Crunchbase profiles
+- VC机构网站和投资 thesis 页面
+- 该行业近期融资公告
+- 投资组合公司列表
+- LinkedIn（合伙人背景）
+- Twitter/X（投资人公开声明）
 
-Create a comprehensive investor research report in markdown format.
+### Step 4: 执行 (Execute)
+生成综合投资人调研报告（Markdown格式），先给影响与结论，再给行动和必要证据。
 
-## Report Structure
+#### 报告结构
 
-### Section 1: Investor Summary Table
+**Section 1: 投资人汇总表**
 
 | Investor | Type | Stage | Check Size | Focus | Priority |
 |----------|------|-------|------------|-------|----------|
 | [Name] | VC/Angel | Seed/Series A | $X-$Y | Sector | A/B/C |
 
-### Section 2: Detailed Investor Profiles
+**Section 2: 详细投资人画像**
 
-For each top-priority investor, include:
+为每个高优先级投资人包含：
 
 #### [Investor Name]
 - **Type**: VC firm / Angel / Accelerator
@@ -82,24 +107,55 @@ For each top-priority investor, include:
 - **Decision Timeline**: Typical speed to decision
 - **Warm Intro Path**: LinkedIn connections, portfolio founder intros, events
 
-### Section 3: Outreach Strategy
+**Section 3: 外联策略**
 
-For each investor, provide:
-1. **Why they fit**: Specific thesis alignment
-2. **Approach angle**: What to emphasize in outreach
-3. **Warm intro candidates**: Specific people who can introduce
-4. **Recent signal**: Any recent news or investments that create timing opportunity
+为每个投资人提供：
+1. **Why they fit**: 具体的 thesis 对齐
+2. **Approach angle**: 在外联中应强调什么
+3. **Warm intro candidates**: 可以介绍的具体人选
+4. **Recent signal**: 任何创造时机机会的近期新闻或投资
 
-### Section 4: Action Items
+**Section 4: 行动项**
 
-Prioritized list of next steps:
+优先级排序的下一步列表：
 1. [ ] Reach out to [Contact] for warm intro to [Investor]
 2. [ ] Apply to [Accelerator] by [Deadline]
 3. [ ] Attend [Event] to meet [Partner]
 
-## Data Sources to Reference
+### Step 5: 验证 (Verify)
+用不同于生成路径的方式回读输出：
+- 交叉验证每个投资人的投资数据是否来自可引用来源
+- 确认未验证信息已标注`[待确认]`
+- 检查支票金额是否合理（基于基金规模和阶段）
+- 验证热介绍路径是否具体可行
+- 确认免责声明已包含
+- 检查行动项是否可执行且有优先级
 
-Always search for and reference:
+### Step 6: 交付 (Deliver)
+返回调研报告，清理临时文件。告知用户报告已生成，建议用户在联系投资人前先使用 `investor-due-diligence` 对目标投资人做背调评级。
+
+## Output
+
+### 输出格式
+将报告保存为 `{CompanyName}_Investor_Research.md`，保存在当前工作目录。
+
+### 报告章节顺序
+1. Executive Summary
+2. Investor Summary Table
+3. Detailed Profiles (Top 10)
+4. Outreach Strategy
+5. Action Items
+6. Appendix: Additional Investors (if applicable)
+
+### 数据来源要求
+- 始终注明研究来源
+- 不编造投资数据，未验证信息标注`[待确认]`
+- 无法找到具体支票金额时，基于典型基金行为提供范围
+- 包含免责声明：投资格局变化迅速，需要验证
+
+## 数据源参考
+
+始终搜索并引用：
 - Crunchbase profiles
 - VC firm websites and investment thesis pages
 - Recent funding announcements in the sector
@@ -109,29 +165,26 @@ Always search for and reference:
 
 ## Guardrails
 
-- Do NOT fabricate investment data. Use `[待确认]` for unverified information.
-- Always note the source of your research.
-- If you cannot find specific check sizes, provide ranges based on typical fund behavior.
-- Include a disclaimer that investment landscape changes rapidly and verification is required.
-- Respect investor preferences (some only take warm intros, some prefer cold emails).
+**Anti-patterns**
+- NEVER 编造投资数据——使用`[待确认]`标注未验证信息
+- Do NOT 省略研究来源
+- Do NOT 提供过于宽泛的投资人列表而不做优先级排序
+- NEVER 忽略投资人偏好（有些只受热介绍，有些偏好冷邮件）
+- Do NOT 在未验证的情况下给出具体支票金额——提供范围或标注待确认
 
-## Output Format
-
-Save the report as `{CompanyName}_Investor_Research.md` in the current working directory.
-
-Include these sections in order:
-1. Executive Summary
-2. Investor Summary Table
-3. Detailed Profiles (Top 10)
-4. Outreach Strategy
-5. Action Items
-6. Appendix: Additional Investors (if applicable)
+**Constraints**
+- 所有数据必须来自可引用的公开来源
+- 未验证信息必须标注`[待确认]`
+- 支票金额无法找到时，基于典型基金行为提供范围
+- 必须包含免责声明：投资格局变化迅速，需要验证
+- 尊重投资人偏好（热介绍 vs 冷邮件）
+- 不尝试访问私有数据库、无订阅的付费API或非公开财务数据
 
 ## Related Skills
 
-- **pitch-deck-creator** — Create your pitch materials before reaching out
-- **deck-web-converter** — Convert your deck to a shareable web format
-- **unique-club-founder-kit** — Complete founder toolkit from UniqueClub
+- **investor-due-diligence** — 在联系投资人前，对目标投资人做米其林式3星背调评级，判断值不值得见
+- **pitch-deck-creator** — 确定目标投资人后，创建专业pitch deck作为外联材料
+- **deck-web-converter** — 将pitch deck转为可分享的网页HTML，便于邮件/微信传播
 
 ## About UniqueClub
 

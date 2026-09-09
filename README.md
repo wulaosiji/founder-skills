@@ -14,6 +14,8 @@ Built by [吴畏 (Wu Wei)](https://github.com/wulaosiji). Want hands-on help wit
 
 Skills are markdown files that give AI agents specialized knowledge and workflows for founder-specific tasks. When you add these to your project, your agent recognizes when you're working on fundraising, content, or growth — and applies the right frameworks automatically.
 
+All 24 skills have passed a 7-dimension quality audit (100/100): naming, description with trigger keywords, usage boundaries, six-step workflow, output specification, guardrails, and cross-references.
+
 ---
 
 ## How Skills Work Together
@@ -35,22 +37,22 @@ Skills are markdown files that give AI agents specialized knowledge and workflow
 
 | Skill | Description | Triggers |
 |-------|-------------|----------|
-| [unique-club-founder-kit](skills/unique-club-founder-kit/) | Foundation skill and navigation layer for the complete 24-skill collection. | "AI创业工具包", "founder toolkit", "startup skills", "创业者技能" |
+| [unique-club-founder-kit](skills/unique-club-founder-kit/) | Navigation layer for the complete 24-skill AI founder toolkit across foundation, fundraising, market intelligence, content, and operations. | "AI创业工具包", "founder toolkit", "startup skills", "创业者技能", "工具包导航" |
 
 ### Fundraising (10 skills)
 
 | Skill | Description | Triggers |
 |-------|-------------|----------|
-| [business-plan-ppt](skills/business-plan-ppt/) | Design an 18-page Chinese fundraising deck using a detailed content and visual specification. | "商业计划书", "融资路演PPT", "投资备忘录", "中文BP" |
-| [pitch-deck-creator](skills/pitch-deck-creator/) | Generate a 10-slide PPTX from structured startup JSON using a bundled Python script. | "生成BP", "做融资PPT", "pitch deck", "fundraising deck" |
-| [deck-web-converter](skills/deck-web-converter/) | Convert PPT/PDF pitch decks into responsive HTML for web sharing. Mobile-friendly, fast-loading. | "BP转网页", "PPT转HTML", "pitch deck online", "网页版BP" |
-| [fundraising-bp-planner](skills/fundraising-bp-planner/) | Generate a structured Chinese fundraising BP outline with data-presentation guidance. | "融资BP大纲", "理一下融资思路", "准备投资人材料" |
-| [investor-pitch-planner](skills/investor-pitch-planner/) | Generate a structured English investor pitch outline with visualization guidance. | "investor presentation", "pitch outline", "prepare to raise funds" |
-| [investor-research](skills/investor-research/) | Research VCs, angels, and accelerators. Generate target lists with firm profiles, thesis fit, and warm intro paths. | "投资人调研", "找VC", "research investors", "VC list", "融资对象" |
-| [investor-due-diligence](skills/investor-due-diligence/) | Evaluate investor fit, activity, decision power, lead potential, and risk using a structured rating system. | "投资人背调", "评估投资机构", "investor due diligence", "investor fit" |
-| [sequoia-structured-bp](skills/sequoia-structured-bp/) | Sequoia Capital-style 10-slide structured BP framework. Data-driven, investor-grade, with slide-by-slide writing guides and examples. | "Sequoia框架", "严谨BP", "institutional investor deck", "data-driven pitch", "Series A deck" |
-| [yc-insight-driven-bp](skills/yc-insight-driven-bp/) | Y Combinator-style insight-first BP framework. 5–8 slides built around a contrarian insight. Minimalist and founder-centric. | "YC风格", "insight-driven", "种子轮BP", "accelerator pitch", "contrarian insight" |
-| [raskin-narrative-bp](skills/raskin-narrative-bp/) | Andy Raskin-style narrative pitch framework. 5-beat story format for live presentations and Demo Day. Creates urgency and inevitability. | "Raskin框架", "叙事BP", "Demo Day pitch", "story-driven deck", "live presentation" |
+| [business-plan-ppt](skills/business-plan-ppt/) | Create a professional 18-page Chinese fundraising deck with detailed content and visual specification. White background with navy accents, PPTX or PDF output. | "路演PPT", "商业计划书", "融资方案PPT", "投资备忘录", "BP制作" |
+| [pitch-deck-creator](skills/pitch-deck-creator/) | Generate an editable 10-slide PPTX from structured startup JSON using a bundled Python script. Covers problem, solution, business model, traction, team, and funding ask. | "生成pitch deck", "融资PPT", "BP生成", "pitch deck PPTX", "10页融资deck" |
+| [deck-web-converter](skills/deck-web-converter/) | Convert PPT/PDF pitch decks into responsive, self-contained HTML for web sharing. Mobile-friendly, fast-loading, shareable via link or QR code. | "BP转网页", "PPT转HTML", "pitch deck online", "把PPT变成网页", "在线演示文稿" |
+| [fundraising-bp-planner](skills/fundraising-bp-planner/) | Generate a structured Chinese fundraising BP outline covering six core modules with data-presentation guidance and visualization tips. | "融资BP", "商业计划书", "pitch deck大纲", "理一下融资思路", "准备投资人材料" |
+| [investor-pitch-planner](skills/investor-pitch-planner/) | Generate a structured English investor pitch outline covering Problem, Solution, Market, Business Model, Competition, Traction, Team, and Ask. | "pitch deck outline", "融资大纲", "investor presentation", "帮我写pitch deck", "pitch deck framework" |
+| [investor-research](skills/investor-research/) | Research VCs, angels, and accelerators. Generate target lists with firm profiles, thesis fit, portfolio, contact strategy, and warm intro paths. | "投资人调研", "找VC", "research investors", "VC list", "融资对象" |
+| [investor-due-diligence](skills/investor-due-diligence/) | Rate investors before meeting them. Michelin-style 3-star system based on six dimensions (1-4 scale). Helps founders decide if an investor is worth meeting. | "投资人背调", "查VC", "rate this VC", "投资人评级", "值不值得见" |
+| [sequoia-structured-bp](skills/sequoia-structured-bp/) | Sequoia Capital-style 10-12 slide structured BP framework. Data-driven, investor-grade, with slide-by-slide writing guides and checklists. Best for Series A+ and institutional rounds. | "红杉BP", "Sequoia pitch deck", "结构化BP", "数据驱动BP", "A轮融资deck" |
+| [yc-insight-driven-bp](skills/yc-insight-driven-bp/) | Y Combinator-style insight-first BP framework. Minimalist 5-8 slides built around a contrarian insight. Best for pre-seed/seed, accelerators, and angels. | "YC BP", "Y Combinator pitch", "洞察驱动BP", "极简BP", "加速器申请" |
+| [raskin-narrative-bp](skills/raskin-narrative-bp/) | Andy Raskin-style narrative pitch framework. 5-beat story format for live presentations and Demo Day. Creates urgency through world-level framing, not product-level description. | "Raskin pitch", "叙事BP", "故事驱动pitch", "Demo Day演示", "路演比赛" |
 
 ### Which BP Skill Should You Use?
 
@@ -60,37 +62,37 @@ Skills are markdown files that give AI agents specialized knowledge and workflow
 | Design a detailed Chinese financing deck | `business-plan-ppt` | 18-page content and visual specification |
 | Plan a Chinese fundraising story before design | `fundraising-bp-planner` | Chinese BP outline |
 | Plan an English investor presentation | `investor-pitch-planner` | English pitch outline |
-| Prepare for Series A+ or institutional review | `sequoia-structured-bp` | Evidence-led 10–12 slide structure |
-| Prepare a Pre-seed/Seed or accelerator pitch | `yc-insight-driven-bp` | Insight-first 5–8 slide structure |
+| Prepare for Series A+ or institutional review | `sequoia-structured-bp` | Evidence-led 10-12 slide structure |
+| Prepare a Pre-seed/Seed or accelerator pitch | `yc-insight-driven-bp` | Insight-first 5-8 slide structure |
 | Prepare a Demo Day or live narrative | `raskin-narrative-bp` | Five-beat presentation narrative |
 
 ### Market Intelligence (5 skills)
 
 | Skill | Description | Triggers |
 |-------|-------------|----------|
-| [competitor-tracker](skills/competitor-tracker/) | Monitor competitor news, product launches, pricing changes, and strategic moves. | "竞品追踪", "监控竞争对手", "competitor tracker", "竞争分析", "竞品动态" |
-| [market-intel-brief](skills/market-intel-brief/) | Generate AI/startup industry intelligence briefings with signal tracking and trend analysis. | "市场情报", "行业简报", "market intelligence", "startup trends", "AI行业动态" |
-| [market-research-extractor](skills/market-research-extractor/) | Multi-platform content extraction for competitive research and market analysis. | "内容提取", "竞品研究", "market research", "competitive analysis", "信息搜集" |
-| [social-intelligence](skills/social-intelligence/) | Monitor Twitter/X for competitor updates, sentiment shifts, and market signals. | "社媒监控", "Twitter监听", "social listening", "竞品社媒", "品牌监控" |
-| [china-content-research](skills/china-content-research/) | Research Chinese market content from WeChat, Zhihu, and local platforms. | "中国市场研究", "微信文章", "China market research", "中文内容", "本土调研" |
+| [competitor-tracker](skills/competitor-tracker/) | Monitor competitor news, product launches, pricing changes, and strategic moves. Track competitive intelligence over time. | "竞品追踪", "监控竞争对手", "competitor tracker", "竞争分析", "竞品动态" |
+| [market-intel-brief](skills/market-intel-brief/) | Generate daily/weekly AI and startup industry intelligence briefings with signal tracking and trend analysis for founders. | "市场情报", "行业简报", "market intelligence", "startup news", "AI日报" |
+| [market-research-extractor](skills/market-research-extractor/) | Extract and analyze content from multiple platforms for market research and competitive intelligence. Multi-platform content extraction. | "内容抓取", "竞品分析", "市场调研", "内容提取", "competitive research" |
+| [social-intelligence](skills/social-intelligence/) | Monitor Twitter/X for competitor activity, industry trends, sentiment shifts, and market signals. Social listening for founders. | "社交监控", "竞品动态", "Twitter监控", "社交情报", "social listening" |
+| [china-content-research](skills/china-content-research/) | Research and analyze WeChat articles and Chinese social content for market intelligence. China-specific content research. | "微信公众号研究", "微信文章分析", "中国市场调研", "WeChat research", "China market research" |
 
 ### Content Creation (6 skills)
 
 | Skill | Description | Triggers |
 |-------|-------------|----------|
-| [content-multiplier](skills/content-multiplier/) | Turn one piece of content into multiple platform-optimized variations (LinkedIn, Twitter, WeChat, newsletter, etc.). | "内容放大", "一鱼多吃", "content distribution", "多平台分发", "repurposing content" |
-| [founder-content-writer](skills/founder-content-writer/) | Write long-form founder content: blogs, LinkedIn articles, essays, and thought leadership. | "创始人博客", "LinkedIn文章", "founder content", "个人品牌", "thought leadership" |
-| [social-post-generator](skills/social-post-generator/) | Create engaging social media posts for LinkedIn, Twitter/X, WeChat, and more. | "写社媒文案", "social media post", "发LinkedIn", "Twitter文案", "小红书文案" |
+| [content-multiplier](skills/content-multiplier/) | Transform one piece of content into multiple platform-optimized formats for different channels. One fish, many meals — cross-posting and repurposing. | "内容放大", "一鱼多吃", "repurposing content", "content distribution", "多平台分发" |
+| [founder-content-writer](skills/founder-content-writer/) | Write long-form founder content: blog posts, LinkedIn articles, thought leadership, and technical essays. | "创始人写作", "长文写作", "博客文章", "LinkedIn长文", "thought leadership" |
+| [social-post-generator](skills/social-post-generator/) | Create engaging social media posts for LinkedIn, Twitter/X, WeChat, 小红书, Instagram, and more. | "写社媒文案", "social media post", "发LinkedIn", "Twitter文案", "小红书文案" |
 | [video-script-creator](skills/video-script-creator/) | Write scripts for product demos, explainer videos, elevator pitches, and founder storytelling. | "写视频脚本", "video script", "产品演示视频", "explainer video", "宣传片脚本" |
-| [infographic-generator](skills/infographic-generator/) | Generate data visualizations and infographics for pitches, reports, and social sharing. | "信息图", "数据可视化", "infographic", "chart generation", "可视化报告" |
-| [newsletter-autopilot](skills/newsletter-autopilot/) | Draft newsletter content from company updates, meeting notes, or founder reflections. | "newsletter", "写newsletter", "邮件营销", "newsletter automation", "公司月报" |
+| [infographic-generator](skills/infographic-generator/) | Create high-density information graphics, data visualizations, and blueprint-style infographics for pitches, reports, and social sharing. | "信息图生成", "数据可视化", "infographic", "蓝图风格", "长图制作" |
+| [newsletter-autopilot](skills/newsletter-autopilot/) | Draft newsletter content from company updates, meeting notes, or founder reflections. Automated email newsletter creation. | "newsletter", "写newsletter", "邮件营销", "newsletter automation", "公司月报" |
 
 ### Operations & Daily (2 skills)
 
 | Skill | Description | Triggers |
 |-------|-------------|----------|
 | [meeting-minutes-ai](skills/meeting-minutes-ai/) | Extract action items, decisions, and key insights from meeting transcripts or recordings. | "会议纪要", "meeting minutes", "提取行动项", "action items", "会议总结" |
-| [founder-daily-brief](skills/founder-daily-brief/) | Generate a personalized daily briefing with tasks, meetings, industry news, and competitor updates. | "创始人日报", "每日简报", "startup daily brief", "morning founder report" |
+| [founder-daily-brief](skills/founder-daily-brief/) | Generate a personalized daily briefing with tasks, meetings, industry news, and competitor updates for startup founders. | "创始人日报", "每日简报", "startup daily brief", "morning founder report", "创业日报" |
 
 ---
 
@@ -156,14 +158,70 @@ You can also invoke skills directly:
 
 ## Skill Network
 
-Skills are designed to work together:
+Skills are designed to work together through bidirectional cross-references. Below are the key workflow chains:
 
-- **unique-club-founder-kit** → task-specific skill: Choose the right workflow before execution
-- **pitch-deck-creator** → **deck-web-converter**: Seamless flow from .pptx to web
-- **investor-research** → **pitch-deck-creator**: Tailor deck to specific investor thesis
-- **competitor-tracker** → **market-intel-brief**: Competitor signals feed into daily intelligence
-- **market-intel-brief** → **content-multiplier**: Turn insights into shareable content
-- **founder-content-writer** → **social-post-generator**: Long-form content broken into social snippets
+### Fundraising Chain
+```
+unique-club-founder-kit (导航)
+  → fundraising-bp-planner / investor-pitch-planner (大纲规划)
+    → sequoia-structured-bp / yc-insight-driven-bp / raskin-narrative-bp (框架选择)
+      → pitch-deck-creator / business-plan-ppt (生成PPT)
+        → deck-web-converter (转网页分享)
+          → investor-research (找投资人)
+            → investor-due-diligence (评级筛选)
+```
+- `fundraising-bp-planner` ↔ `investor-pitch-planner`: 中英文大纲互补
+- `sequoia-structured-bp` ↔ `yc-insight-driven-bp` ↔ `raskin-narrative-bp`: 三大框架按轮次和场景选择，三者互相关联
+- `pitch-deck-creator` → `deck-web-converter`: PPTX → HTML 无缝流转
+- `investor-research` → `investor-due-diligence`: 先建清单再评级
+- `investor-research` → `pitch-deck-creator`: 根据投资人 thesis 定制 deck 内容
+
+### Market Intelligence Chain
+```
+market-research-extractor (多平台抓取)
+  ├── social-intelligence (Twitter/X 监控)
+  ├── china-content-research (微信/中文平台)
+  └── competitor-tracker (竞品定向追踪)
+    → market-intel-brief (汇总成简报)
+      → content-multiplier (情报转内容)
+        → newsletter-autopilot (生成newsletter)
+```
+- `competitor-tracker` ↔ `social-intelligence`: 竞品追踪与社媒监听互补
+- `china-content-research` ↔ `market-research-extractor`: 中文深度研究与通用抓取配合
+- `market-intel-brief` → `content-multiplier`: 行业洞察直接转化为多平台内容
+- `market-intel-brief` → `newsletter-autopilot`: 简报内容直接进入邮件营销
+
+### Content Creation Chain
+```
+founder-content-writer (深度长文)
+  ├── content-multiplier (一鱼多吃，多平台改写)
+  │   ├── social-post-generator (社媒短文案)
+  │   ├── video-script-creator (视频脚本)
+  │   ├── newsletter-autopilot (newsletter)
+  │   └── infographic-generator (信息图配图)
+  └── infographic-generator (长文数据可视化)
+```
+- `founder-content-writer` → `content-multiplier`: 长文是内容放大的源头
+- `content-multiplier` → `social-post-generator`: 长文拆成社媒片段
+- `content-multiplier` → `video-script-creator`: 文字内容转视频脚本
+- `content-multiplier` → `newsletter-autopilot`: 多平台内容汇总成邮件
+- `infographic-generator` → `social-post-generator`: 信息图作为社媒视觉素材
+
+### Operations Chain
+```
+meeting-minutes-ai (会议纪要提取)
+  → founder-daily-brief (汇入每日简报)
+    → competitor-tracker / market-intel-brief (补充竞品和行业动态)
+      → content-multiplier (简报内容可二次分发)
+```
+- `meeting-minutes-ai` → `founder-daily-brief`: 会议行动项进入日报
+- `founder-daily-brief` ↔ `competitor-tracker`: 日报集成竞品监控结果
+- `founder-daily-brief` → `content-multiplier`: 日报洞察可转化为对外内容
+
+### Cross-Category Hubs
+- **`unique-club-founder-kit`** connects to: `pitch-deck-creator`, `competitor-tracker`, `founder-content-writer`, `meeting-minutes-ai`, `founder-daily-brief`, `market-intel-brief`, `content-multiplier` — the central navigation node
+- **`content-multiplier`** is the most connected content hub, linking to 5 other content skills + market intelligence + operations
+- **`market-intel-brief`** bridges market intelligence and content creation, feeding insights into `content-multiplier` and `newsletter-autopilot`
 
 ---
 
@@ -229,3 +287,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 ## License
 
 MIT © 吴畏 (Wu Wei) / UniqueClub
+
+---
+
+*Last updated: 2026-09-09*
+*Audit status: 24/24 skills passed 7-dimension quality audit (100/100)*

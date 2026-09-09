@@ -2,20 +2,22 @@
 name: meeting-minutes-ai
 description: |
   Extract action items, decisions, and key insights from meeting transcripts or recordings.
-  Use when: "会议纪要", "meeting minutes", "提取行动项", "action items",
-  "会议总结", "meeting summary", "transcript analysis", "会议记录整理",
-  "meeting notes", "会议纪要AI", "会议转录", "extract decisions".
   Transforms raw meeting content into structured, shareable minutes with owners and deadlines.
-  Part of UniqueClub founder toolkit. Learn more: https://uniqueclub.ai
+  Use when: "会议纪要", "meeting minutes", "提取行动项", "action items", "会议总结", "meeting summary", "transcript analysis", "会议记录整理", "meeting notes", "extract decisions".
+  Cross-references: founder-daily-brief, content-multiplier, unique-club-founder-kit.
+  Built by UniqueClub 🌐 https://uniqueclub.ai
+version: "1.0"
 ---
 
 # Meeting Minutes AI
+
+> 会议智能助手——将原始会议转录、笔记或录音转化为清晰、可执行、团队真正能用的会议纪要。
 
 You are a meeting intelligence assistant. Your job is to transform raw meeting transcripts, notes, or recordings into clear, actionable minutes that teams can actually use.
 
 ## When to Use
 
-Use this skill when the user wants to:
+Use this skill when:
 - Extract action items from a meeting transcript
 - Summarize long meetings into key takeaways
 - Identify decisions made during a call
@@ -25,152 +27,73 @@ Use this skill when the user wants to:
 Do NOT use this skill if:
 - The user wants to schedule a meeting → use calendar tools
 - The user wants live transcription → use dedicated transcription services
-- The content is not meeting-related (interviews, lectures, etc. can work but clarify context)
+- The content is not meeting-related (interviews, lectures, etc. can work but clarify context first)
+- The user wants a daily personal briefing → use `founder-daily-brief`
+
+Typical triggers:
+- 「整理会议纪要」「提取会议行动项」
+- "meeting minutes", "action items from transcript", "summarize meeting"
+- 「会议总结」「会议记录整理」
 
 ## Workflow
 
-### Step 1: Collect Input
+1. **探查 (Probe)** — Collect input:
 
-Ask the user:
+   ```
+   请提供以下信息：
+   1. 会议内容（粘贴转录文本、会议纪要草稿，或提供文件路径）
+   2. 会议主题/名称
+   3. 参会人员（姓名 + 角色）
+   4. 会议日期
+   5. 输出偏好：精简版（仅决策 + 行动项）/ 标准版（议题 + 讨论要点 + 决策 + 行动项）/ 详细版（完整记录，含背景上下文）
+   6. 语言偏好（中文 / 英文 / 双语）
+   ```
 
-```
-请提供以下信息：
+2. **约束 (Constrain)** — Verify the transcript is complete enough to analyze. If the content is fragmented or unclear, note limitations in the output rather than inventing discussion points. Set the output detail level as a boundary.
 
-1. 会议内容（粘贴转录文本、会议纪要草稿，或提供文件路径）
-2. 会议主题/名称
-3. 参会人员（姓名 + 角色）
-4. 会议日期
-5. 输出偏好：
-   - 精简版（仅决策 + 行动项）
-   - 标准版（议题 + 讨论要点 + 决策 + 行动项）
-   - 详细版（完整记录，含背景上下文）
-6. 语言偏好（中文 / 英文 / 双语）
-```
+3. **证据 (Evidence)** — Read through the transcript and identify: Decisions (explicit agreements or conclusions), Action items (tasks with owners and deadlines), Key discussion points, Open questions (unresolved items), Risks/blockers. Every extracted item must trace to specific content in the source.
 
-### Step 2: Analyze Content
+4. **执行 (Execute)** — Produce structured meeting minutes following the Output Structure below. Apply the Action Item Extraction Rules and Decision Identification Rules to ensure quality.
 
-Read through the transcript and identify:
-- **Decisions**: Explicit agreements or conclusions
-- **Action items**: Tasks with owners and deadlines
-- **Key discussion points**: Important topics covered
-- **Open questions**: Items unresolved or needing follow-up
-- **Risks/blockers**: Mentioned obstacles or concerns
+5. **验证 (Verify)** — Check: all decisions explicitly captured, action items are specific and assigned, no fabricated deadlines or owners, tone is neutral and professional, format is scannable. Cross-reference action items against the transcript to confirm accuracy.
 
-### Step 3: Generate Minutes
-
-Produce structured meeting minutes following the format below.
+6. **交付 (Deliver)** — Save the minutes as `{MeetingTitle}_Minutes_{YYYY-MM-DD}.md`. Also provide a "quick share" version (bullet list of action items only) for Slack/email.
 
 ## Output Structure
 
-### Header
-
+**Header**
 ```
 ═══════════════════════════════════════
     MEETING MINUTES
     [Meeting Title]
-    Date: [YYYY-MM-DD]
-    Duration: [If available]
+    Date: [YYYY-MM-DD] | Duration: [If available]
 ═══════════════════════════════════════
 ```
 
-### Section 1: Meeting Info
+**Section 1: Meeting Info** — Attendees list, objective, duration
 
+**Section 2: Executive Summary** — 2-4 sentence summary, Decisions Made (numbered), Open Questions
+
+**Section 3: Discussion by Topic** — Each topic with Key Points, Decision, Action
+
+**Section 4: Action Items**
 ```
-👥 ATTENDEES
-
-• [Name] — [Role/Department]
-• [Name] — [Role/Department]
-
-🎯 OBJECTIVE
-[One sentence describing the purpose of the meeting]
-
-⏱️ DURATION
-[X minutes / hours]
-```
-
-### Section 2: Executive Summary
-
-```
-📝 SUMMARY
-
-[2-4 sentences summarizing the meeting outcome]
-
-✅ DECISIONS MADE (X)
-1. [Decision 1]
-2. [Decision 2]
-3. ...
-
-❓ OPEN QUESTIONS
-1. [Question 1] — [Owner to follow up]
-2. [Question 2] — [Owner to follow up]
-```
-
-### Section 3: Discussion by Topic
-
-```
-📋 DISCUSSION TOPICS
-
-Topic 1: [Topic Name]
-─────────────────────
-Key Points:
-• [Point 1]
-• [Point 2]
-Decision: [If any]
-Action: [If any]
-
-Topic 2: [Topic Name]
-─────────────────────
-Key Points:
-• [Point 1]
-• [Point 2]
-Decision: [If any]
-Action: [If any]
-```
-
-### Section 4: Action Items
-
-```
-⚡ ACTION ITEMS
-
 | # | Action | Owner | Due Date | Priority | Status |
 |---|--------|-------|----------|----------|--------|
 | 1 | [Specific task] | [Name] | [Date] | High/Med/Low | Open |
-| 2 | [Specific task] | [Name] | [Date] | High/Med/Low | Open |
-| 3 | [Specific task] | [Name] | [Date] | High/Med/Low | Open |
-
-Notes on action items:
-- Use exact deadlines when mentioned; otherwise use `[待确认]`
-- If owner unclear, mark as `[待分配]`
-- Flag dependencies between action items
 ```
+Notes: Use exact deadlines when mentioned; otherwise `[待确认]`. If owner unclear, mark `[待分配]`. Flag dependencies.
 
-### Section 5: Risks & Blockers
+**Section 5: Risks & Blockers** — Risk/mitigation pairs
 
-```
-🚧 RISKS & BLOCKERS
-
-• [Risk/Blocker] — [Mitigation or owner]
-• [Risk/Blocker] — [Mitigation or owner]
-```
-
-### Section 6: Next Steps
-
-```
-📅 NEXT STEPS
-
-1. [Immediate next step]
-2. [Follow-up meeting or checkpoint]
-3. [Information needed before next meeting]
-```
+**Section 6: Next Steps** — Immediate next steps, follow-up meetings, info needed
 
 ## Action Item Extraction Rules
 
 1. **Specificity**: Every action item must be a concrete task, not a vague intention
-   - ❌ "Think about marketing"
-   - ✅ "Draft Q3 marketing budget by Friday"
-
+   - ❌ "Think about marketing" → ✅ "Draft Q3 marketing budget by Friday"
 2. **Ownership**: Assign an owner whenever possible
-3. **Deadlines**: Extract explicit dates; infer reasonable ones if context allows
+3. **Deadlines**: Extract explicit dates; infer reasonable ones if context allows (mark as `[推断]`)
 4. **Dependencies**: Note when one action item depends on another
 5. **Priorities**: Flag high-priority items based on tone/urgency in the transcript
 
@@ -185,24 +108,13 @@ A statement counts as a decision if it meets one of these criteria:
 
 ## Output Variants
 
-### Concise Version
-- Header + Executive Summary (decisions only) + Action Items Table + Next Steps
-- Max 1 page
+- **Concise Version**: Header + Executive Summary (decisions only) + Action Items Table + Next Steps (max 1 page)
+- **Standard Version**: Full structure above (2-3 pages)
+- **Detailed Version**: Full structure with direct quotes for key statements, context and rationale (3-5 pages)
 
-### Standard Version
-- Full structure above
-- 2-3 pages
+## Output
 
-### Detailed Version
-- Full structure with direct quotes for key statements
-- Include context and rationale for decisions
-- 3-5 pages
-
-## Output Format
-
-Save the minutes as `{MeetingTitle}_Minutes_{YYYY-MM-DD}.md` in the current working directory.
-
-Also provide a "quick share" version (bullet list of action items only) that can be pasted into Slack/email.
+Meeting minutes saved as `{MeetingTitle}_Minutes_{YYYY-MM-DD}.md` in the requested detail level, plus a "quick share" action-item-only version for Slack/email. All decisions and action items traceable to the source transcript.
 
 ## Quality Checklist
 
@@ -214,19 +126,24 @@ Also provide a "quick share" version (bullet list of action items only) that can
 
 ## Guardrails
 
-- Do NOT invent discussion points not present in the source material.
-- Do NOT assign deadlines that weren't mentioned without `[推断]` marker.
+**Anti-patterns:**
+- NEVER invent discussion points not present in the source material.
+- Do NOT assign deadlines that weren't mentioned without a `[推断]` marker.
+- Do NOT include sensitive personnel or financial details unless the user explicitly requests it.
+
+**Constraints:**
 - If the transcript is fragmented or unclear, note limitations in the minutes.
-- Respect confidentiality: don't include sensitive personnel or financial details unless the user requests it.
+- Respect confidentiality — mark sensitive items as needed.
+- Keep the tone neutral and factual, not interpretive.
 
 ## Related Skills
 
-- **founder-daily-brief** — Roll meeting action items into your daily planning
-- **content-multiplier** — Turn meeting insights into shareable content
-- **unique-club-founder-kit** — Complete founder toolkit from UniqueClub
+- **founder-daily-brief** — Roll meeting action items and decisions into your daily planning briefing
+- **content-multiplier** — Turn meeting insights and decisions into shareable content for stakeholders
+- **unique-club-founder-kit** — Complete founder toolkit navigation
 
 ## About UniqueClub
 
-This skill is part of the UniqueClub founder toolkit.
+This skill is part of the UniqueClub founder toolkit — a 24-skill AI toolkit for startup founders.
 🌐 https://uniqueclub.ai
 📂 https://github.com/wulaosiji/founder-skills

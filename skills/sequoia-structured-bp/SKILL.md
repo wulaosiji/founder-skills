@@ -1,12 +1,96 @@
 ---
 name: sequoia-structured-bp
-description: "Sequoia Capital-style structured business plan / pitch deck framework. 10-slide data-driven format with slide-by-slide writing guides, examples, and checklists. Best for Series A+ and institutional investors. Trigger when users need a rigorous, investor-grade BP structure."
+description: |
+  红杉资本风格的结构化商业计划书/pitch deck框架。10-12页数据驱动格式，包含逐页写作指南、示例和检查清单。最适合A轮及以后、机构投资人、尽调密集的融资轮次。
+  Use when: "红杉BP", "Sequoia pitch deck", "结构化BP", "数据驱动BP", "A轮融资 deck", "institutional investor deck", "投资人级BP结构", "sequoia framework", "严谨BP框架".
+  投资人只有3分钟，每页必须要么降低风险要么提升上行空间，没有装饰。Cross-references: yc-insight-driven-bp, raskin-narrative-bp, pitch-deck-creator.
+  Built by UniqueClub 🌐 https://uniqueclub.ai
 license: MIT
 ---
 
-# Skill: Sequoia Structured BP
+# Sequoia Structured BP
 
-## Meta
+> 红杉资本风格的结构化BP框架。数据驱动、投资人级、模块化。投资人只有3分钟，每页必须要么降低风险要么提升上行空间。
+
+## When to Use
+
+Use this skill when:
+- 用户需要严谨的、投资人级的BP结构
+- 用户正在融A轮及以后，面对机构投资人
+- 用户需要数据驱动的pitch deck框架（10-12页）
+- 用户需要逐页写作指南、示例和检查清单
+- 用户的融资轮次尽调密集，需要证据充分的deck
+
+Do NOT use this skill if:
+- 用户需要极简的、以洞察为先导的框架（pre-seed到seed）→ use `yc-insight-driven-bp` instead
+- 用户需要故事驱动的现场演示框架（Demo Day/路演比赛）→ use `raskin-narrative-bp` instead
+- 用户需要可编辑的PPTX文件 → use `pitch-deck-creator` instead
+- 用户需要中文融资BP大纲 → use `fundraising-bp-planner` instead
+
+Typical triggers:
+- 「红杉风格BP」「结构化商业计划书」「A轮融资deck」「数据驱动pitch deck」
+- "Sequoia pitch deck", "institutional investor deck", "data-driven BP framework"
+
+## Workflow
+
+本框架描述"如何使用红杉结构化BP框架"的步骤：
+
+本工作流遵循六步推进法，共6个步骤：
+1. **探查 (Probe)**：动手前先完整读取全部输入，确认目标和约束。
+2. **约束 (Constrain)**：验证输入完整性，设定边界和不可降级的交付标准，受阻时换通道。
+3. **证据 (Evidence)**：每个数字必须来自输入、具体信源或可复现计算，收集支撑数据。
+4. **执行 (Execute)**：调用脚本/API/生成内容，先给影响与结论，再给行动和必要证据。
+5. **验证 (Verify)**：用"可能失败"的动作验证——不同于生成路径的方式回读输出。
+6. **交付 (Deliver)**：返回结果，清理临时文件。
+
+### Step 1: 探查 (Probe)
+完整读取用户的项目信息，确认融资阶段（A轮及以后为佳）、行业、关键数据和目标投资人。理解项目的核心价值主张和证据基础。
+
+### Step 2: 约束 (Constrain)
+设定框架使用边界：
+- 输出长度10-12页，不超过15页
+- 语气：自信、基于证据、不炒作
+- 每页必须要么降低风险要么提升上行空间，没有装饰
+- 所有数字必须有来源或可辩护
+- 不使用流行词（disrupt, synergy, AI-powered等）
+- 受阻时换通道，不降级交付物
+
+### Step 3: 证据 (Evidence)
+收集支撑每页内容的证据：
+- 市场规模数据需来自可信来源（非自行计算的TAM）
+- traction数据需有趋势（增长，而非静态数字）
+- 团队经验需与业务直接相关
+- 财务预测需自下而上（"10个销售×5笔/季度×$50k ACV"）而非自上而下（"1%市场份额"）
+- 竞争分析需承认真实竞品，不声称"没有竞争"
+
+### Step 4: 执行 (Execute)
+按照下方「Framework Content」中的逐页指南，逐页撰写BP内容。先给影响与结论，再给行动和必要证据。每页遵循：Goal → Structure/Formula → Good/Bad Example → Check 的结构。
+
+### Step 5: 验证 (Verify)
+用Self-Review Checklist逐项验证——不同于生成路径的方式回读输出：
+- 能否在3分钟内读完整个deck？
+- 每个数字是否有来源或可辩护？
+- 是否用市场顺风解释了"why now"？
+- 团队页是否关于相关经验而非学历？
+- traction页是否展示趋势而非快照？
+- ask是否具体且有可衡量的里程碑？
+- 是否零流行词（disrupt, synergy, AI-powered）？
+- 妈妈能否理解问题和方案？
+
+### Step 6: 交付 (Deliver)
+返回完整的10-12页BP内容（Markdown格式，逐页指南），包含每页的目标、结构、示例和检查清单。清理临时文件。如需生成可编辑PPTX，使用 `pitch-deck-creator`。
+
+## Output
+
+输出为Markdown格式的完整BP逐页指南，包含：
+- 10-12页幻灯片，每页包含：Goal、Structure/Formula、Good/Bad Example、Check清单
+- Self-Review Checklist（发送前逐项检查）
+- Anti-Patterns to Avoid（5种常见反模式）
+- 所有示例基于ChainLedger（跨境B2B支付合规结算网络）作为统一案例
+
+## Framework Content
+
+### Meta
 
 - **Style**: Data-driven, investor-grade, modular
 - **Best For**: Series A and beyond; institutional investors; due-diligence-heavy rounds
@@ -14,15 +98,13 @@ license: MIT
 - **Output Length**: 10–12 slides
 - **Tone**: Confident, evidence-based, no hype
 
-## Core Philosophy
+### Core Philosophy
 
 The investor has 3 minutes. Every slide must either (a) reduce risk or (b) increase upside. No decoration.
 
 > "If you can't explain it with data, you don't understand it well enough." — adapted from Einstein
 
 ---
-
-## Slide-by-Slide Guide
 
 ### Slide 1: Company Purpose (1 sentence)
 
@@ -280,7 +362,7 @@ Milestones with this round: [3 measurable goals]
 
 ---
 
-## Self-Review Checklist
+### Self-Review Checklist
 
 Before sending, run through this:
 
@@ -293,10 +375,41 @@ Before sending, run through this:
 - [ ] Are there zero buzzwords (disrupt, synergy, AI-powered)?
 - [ ] Would my mom understand the problem and solution?
 
-## Anti-Patterns to Avoid
+### Anti-Patterns to Avoid
 
 1. **The "Everything Deck"**: >15 slides. Cut to 10.
 2. **The "TAM Fantasy"**: Top-down market size without SAM/SOM.
 3. **The "No Competition" Claim**: Every market has competition. Acknowledge it.
 4. **The "Team of Geniuses"**: Credentials without relevant experience.
 5. **The "Hockey Stick"**: Exponential growth projections without mechanism.
+
+## Guardrails
+
+**Anti-patterns**
+- NEVER 超过15页——精简到10-12页
+- Do NOT 使用自上而下的市场规模而没有SAM/SOM拆解
+- NEVER 声称"没有竞争"——每个市场都有竞争，承认它
+- Do NOT 用学历代替相关经验——团队页关于经验而非证书
+- NEVER 展示没有机制解释的曲棍球棒式增长预测
+- Do NOT 使用流行词（disrupt, synergy, AI-powered, blockchain等）
+- NEVER 编造数据——每个数字必须有来源或可辩护
+
+**Constraints**
+- 输出长度10-12页，不超过15页
+- 语气：自信、基于证据、不炒作
+- 每页必须要么降低风险要么提升上行空间
+- TAM必须来自可信来源（非自行计算）
+- 财务预测必须自下而上而非自上而下
+- traction必须展示趋势而非静态快照
+- ask必须具体且有可衡量的里程碑
+
+## Related Skills
+
+- **yc-insight-driven-bp** — YC风格的极简洞察先导框架，适合pre-seed到seed、加速器和天使投资人
+- **raskin-narrative-bp** — Andy Raskin风格的故事驱动叙事框架，适合现场演示、Demo Day和路演比赛
+- **pitch-deck-creator** — 框架内容完成后，从结构化JSON生成可编辑的10页PPTX文件
+
+## About UniqueClub
+
+Part of the UniqueClub toolkit.
+🌐 https://uniqueclub.ai

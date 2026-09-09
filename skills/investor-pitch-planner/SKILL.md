@@ -1,12 +1,35 @@
 ---
 name: investor-pitch-planner
-description: "Generate a structured fundraising pitch deck outline covering Problem, Solution, Market, Business Model, Team, and The Ask, with data visualization suggestions. Trigger when users mention pitch decks, fundraising, investor presentations, or ask for help writing a deck or preparing to raise funds."
+description: |
+  Generate a structured fundraising pitch deck outline covering Problem, Solution, Market, Business Model, Team, and The Ask, with data visualization suggestions for each module. Transforms startup project information into a professional pitch deck outline through a structured SOP workflow.
+  Use when: "pitch deck outline", "融资大纲", "investor presentation", "fundraising deck structure", "帮我写pitch deck", "BP框架", "startup pitch plan", "投资人材料", "pitch deck framework".
+  For founders who need to structure their fundraising story and build a pitch deck content framework in English. Cross-references: fundraising-bp-planner, pitch-deck-creator, business-plan-ppt.
+  Built by UniqueClub 🌐 https://uniqueclub.ai
 license: MIT
 ---
 
 # Investor Pitch Planner
 
-**One-line request → Complete fundraising pitch deck outline**: Through a structured SOP workflow, transform startup project information into a fundraising pitch deck outline covering six core modules — Problem → Solution → Market → Business Model → Team → The Ask — with data visualization recommendations for each module.
+> **One-line request → Complete fundraising pitch deck outline**: Through a structured SOP workflow, transform startup project information into a fundraising pitch deck outline covering six core modules — Problem → Solution → Market → Business Model → Team → The Ask — with data visualization recommendations for each module.
+
+## When to Use
+
+Use this skill when:
+- The user needs to generate a fundraising pitch deck outline or business plan content framework in English
+- The user mentions pitch decks, fundraising, investor presentations, or asks for help writing a deck
+- The user is preparing to raise funds and needs to structure their story
+- The user needs an English-language pitch deck outline (six modules + data visualization suggestions)
+
+Do NOT use this skill if:
+- The user needs an editable PPTX file → use `pitch-deck-creator` instead
+- The user needs a Chinese pitch deck outline → use `fundraising-bp-planner` instead
+- The user needs an 18-page Chinese-style PPT visual specification → use `business-plan-ppt` instead
+- The user needs a specific narrative framework (Sequoia/YC/Raskin) → use the corresponding framework skill
+- The user needs to convert an existing PPT to web → use `deck-web-converter`
+
+Typical triggers:
+- "help me write a pitch deck", "fundraising outline", "investor presentation structure"
+- 「帮我写pitch deck」「融资大纲」「投资人材料」
 
 ## Quick Start
 
@@ -17,7 +40,56 @@ User: We built a smart financial SaaS for SMBs and want to raise a Pre-A round
 Agent: [Outputs a complete pitch deck outline following the SOP workflow]
 ```
 
-## SOP Workflow
+## Workflow
+
+本工作流遵循六步推进法，共6个步骤：
+1. **探查 (Probe)**：动手前先完整读取全部输入，确认目标和约束。
+2. **约束 (Constrain)**：验证输入完整性，设定边界和不可降级的交付标准，受阻时换通道。
+3. **证据 (Evidence)**：每个数字必须来自输入、具体信源或可复现计算，收集支撑数据。
+4. **执行 (Execute)**：调用脚本/API/生成内容，先给影响与结论，再给行动和必要证据。
+5. **验证 (Verify)**：用"可能失败"的动作验证——不同于生成路径的方式回读输出。
+6. **交付 (Deliver)**：返回结果，清理临时文件。
+
+### Step 1: Probe (探查)
+Fully read the user's project description, identify industry, target audience, product form, and development stage. Extract core information needed to build the pitch deck outline.
+
+### Step 2: Constrain (约束)
+Select interaction mode based on input detail level (Guided / Semi-automatic / Fully automatic / Express), set boundaries and non-negotiable delivery standards:
+- All six modules must be complete (Problem, Solution, Market, Business Model, Team, The Ask)
+- Every module must include data visualization recommendations
+- Market size must have TAM/SAM/SOM three-tier breakdown
+- Use of funds must have percentage allocation
+- Milestones must have measurable metrics
+- No hardcoded data — all placeholders marked with [brackets]
+- When blocked, switch channels; do not degrade the deliverable
+
+### Step 3: Evidence (证据)
+Every number must come from input, specific sources, or reproducible calculations:
+- Market size data must cite sources (public data / industry report / internal company data / estimate)
+- Business metrics (user count, revenue, growth rate, retention, etc.) come from user input
+- Team backgrounds come from user input; do not fabricate
+- Self-estimated data must state assumptions
+- Collect supporting data; do not invent traction or market size
+
+### Step 4: Execute (执行)
+Generate outline content module by module following the detailed SOP. Lead with impact and conclusion, then action and necessary evidence. See "Detailed SOP Workflow" below.
+
+### Step 5: Verify (验证)
+Verify item by item with the quality checklist — read back output using a method different from the generation path:
+- All six modules complete
+- Every module includes data visualization recommendations
+- Market size has TAM/SAM/SOM three-tier breakdown
+- Use of funds has percentage allocation
+- Milestones have measurable metrics
+- Data sources cited or flagged for user to provide
+- Total slides within 10–15 slide recommendation
+- Information To Be Provided list is non-empty
+- No hardcoded data
+
+### Step 6: Deliver (交付)
+Return the complete pitch deck outline document (Markdown format), containing each module's key points, data visualization recommendations, and presentation tips. Clean up temporary files. If user provides feedback, identify the affected module and re-execute from the corresponding Phase, cascading updates to all downstream content.
+
+## Detailed SOP Workflow
 
 ### Phase 1: Project Information Gathering
 
@@ -420,6 +492,18 @@ If the user provides feedback on the outline:
 3. Cascade updates to all downstream content
 4. Keep data visualization recommendations consistent with the content
 
+## Output
+
+Output is a complete fundraising pitch deck outline document in Markdown format, containing:
+- Project name, fundraising round, date, status
+- Six modules (Problem, Solution, Market, Business Model, Team, The Ask), each containing:
+  - Key Points
+  - Data Visualization Recommendations (Markdown table)
+  - Presentation Tips (suggested slide count + key visual elements)
+- Appendix: Information To Be Provided checklist + Overall Deck Recommendations
+- All placeholders marked with [brackets]
+- Data sources cited
+
 ## Reference Methodologies
 
 This SOP incorporates the following fundraising presentation methodologies:
@@ -429,3 +513,33 @@ This SOP incorporates the following fundraising presentation methodologies:
 - **Y Combinator Application Framework**: Emphasis on problem definition and traction data
 - **TAM/SAM/SOM Framework**: Three-tier market sizing methodology
 - **Unit Economics**: Core metrics including LTV, CAC, and payback period
+
+## Guardrails
+
+**Anti-patterns**
+- NEVER invent traction, market size, customer evidence, or team backgrounds
+- Do NOT hardcode data — all placeholders marked with [brackets]
+- Do NOT omit any of the six modules
+- NEVER present assumptions as verified facts
+- Do NOT output a module without data visualization recommendations
+- Do NOT leave the Information To Be Provided list empty — there is always data the user needs to supply
+
+**Constraints**
+- All six modules must be complete
+- Market size must have TAM/SAM/SOM three-tier breakdown
+- Use of funds must have percentage allocation
+- Milestones must have measurable metrics
+- Total slides recommended within 10–15
+- Data sources must be cited (public data / industry report / internal company data / estimate)
+- Use the actual current date
+
+## Related Skills
+
+- **fundraising-bp-planner** — Chinese version of the pitch deck outline generator, with corresponding structure
+- **pitch-deck-creator** — After the outline is complete, generate an editable 10-slide PPTX from structured JSON
+- **business-plan-ppt** — For an 18-page Chinese-style PPT visual specification and editable PPTX
+
+## About UniqueClub
+
+Part of the UniqueClub toolkit.
+🌐 https://uniqueclub.ai

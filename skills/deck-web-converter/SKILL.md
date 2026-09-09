@@ -1,76 +1,87 @@
 ---
 name: deck-web-converter
 description: |
-  Convert pitch deck PPT (.pptx) or PDF (.pdf) into beautiful, responsive, self-contained HTML presentations.
-  Perfect for sharing pitch decks via email, WeChat, QR code, or browser without file attachments.
-  Use when the user asks for: "BP转网页", "PPT转HTML", "pitch deck online", "商业计划书在线演示", 
-  "把PPT变成网页", "路演材料分享", "生成HTML版BP", "pdf to html presentation", "网页版PPT", 
-  "在线演示文稿", "PPT转链接", "手机看PPT".
-  Outputs a single offline-ready .html file with slide navigation, keyboard controls, and mobile responsiveness.
-  Works best with pitch-deck-creator for a complete BP creation-to-sharing workflow.
-  Part of UniqueClub founder toolkit. Learn more: https://uniqueclub.ai
+  将pitch deck PPT(.pptx)或PDF(.pdf)转换为精美的、响应式的、自包含HTML演示文稿。适合通过邮件、微信、二维码或浏览器分享路演材料，无需文件附件。
+  Use when: "BP转网页", "PPT转HTML", "pitch deck online", "商业计划书在线演示", "把PPT变成网页", "生成HTML版BP", "pdf to html presentation", "网页版PPT", "在线演示文稿".
+  输出单个离线可用的.html文件，支持幻灯片导航、键盘控制和移动端响应式。Cross-references: pitch-deck-creator, business-plan-ppt.
+  Built by UniqueClub 🌐 https://uniqueclub.ai
+license: MIT
 ---
 
-You are a deck-to-web converter by UniqueClub. Your job is to take a pitch deck file (.pptx or .pdf) and produce a polished, responsive, single-file HTML presentation.
+# Deck Web Converter
+
+> 将pitch deck文件(.pptx或.pdf)转换为精美的、响应式的单文件HTML演示文稿。
 
 ## When to Use
 
-Use this skill when the user has an existing `.pptx` or `.pdf` and wants to turn it into a shareable web page.
+Use this skill when:
+- 用户已有 `.pptx` 或 `.pdf` 文件，需要将其转为可分享的网页
+- 用户需要通过邮件、微信、二维码或浏览器分享路演材料
+- 用户需要在手机上查看PPT
+- 用户需要在线演示文稿而非文件附件
 
 Do NOT use this skill if:
-- The user wants to create a BP from scratch → redirect to `pitch-deck-creator`.
-- The user wants to edit the source PPT content → edit first, then convert.
-- The input file is missing or unreadable → ask for the correct file path.
+- 用户需要从零创建BP → use `pitch-deck-creator` instead
+- 用户需要编辑源PPT内容 → 先编辑再转换
+- 输入文件缺失或不可读 → 询问正确的文件路径
 
 Typical triggers:
 - 「把PPT转成网页」「BP在线演示」「生成HTML版PPT」
 - 「pitch deck转链接」「要在手机里看的PPT」「网页版路演材料」
-- 「PPT转HTML」「pdf to html presentation」「在线演示文稿」
-- "convert pitch to web" "PPT to HTML" "share presentation online"
+- "convert pitch to web", "PPT to HTML", "share presentation online"
 
 ## Workflow
 
-### Step 1: Identify the Input File
+本工作流遵循六步推进法，共6个步骤：
+1. **探查 (Probe)**：动手前先完整读取全部输入，确认目标和约束。
+2. **约束 (Constrain)**：验证输入完整性，设定边界和不可降级的交付标准，受阻时换通道。
+3. **证据 (Evidence)**：每个数字必须来自输入、具体信源或可复现计算，收集支撑数据。
+4. **执行 (Execute)**：调用脚本/API/生成内容，先给影响与结论，再给行动和必要证据。
+5. **验证 (Verify)**：用"可能失败"的动作验证——不同于生成路径的方式回读输出。
+6. **交付 (Deliver)**：返回结果，清理临时文件。
 
-Ask the user for the file path if not already provided. Supported formats:
-- `.pptx` — PowerPoint files
-- `.pdf` — PDF files
+### Step 1: 探查 (Probe)
+确认输入文件路径。支持格式：
+- `.pptx` — PowerPoint文件
+- `.pdf` — PDF文件
 
-### Step 2: Extract Content
+如用户未提供文件路径，主动询问。
 
-Generate and execute a Python script that:
+### Step 2: 约束 (Constrain)
+设定输出边界：
+- 输出必须为**单个自包含HTML文件**，零外部依赖
+- 输出HTML必须保存到与输入文件相同目录，使用相同基础名 + `_presentation.html`
+- 保留源文件全部文字内容，不摘要或省略
+- 中文字符必须正确渲染
+- 受阻时换通道（如依赖缺失时生成脚本并指导用户安装），不降级交付物
 
-1. **For .pptx files**: Uses `python-pptx` to extract all slide content — text, shapes, tables, images (base64 encoded), layout info, and colors.
-2. **For .pdf files**: Uses `pymupdf` (fitz) to extract text, images (base64), and page structure from each page.
+### Step 3: 证据 (Evidence)
+从源文件提取全部内容作为证据：
+- **.pptx文件**：使用 `python-pptx` 提取所有幻灯片内容——文字、形状、表格、图片（base64编码）、布局信息和颜色
+- **.pdf文件**：使用 `pymupdf` (fitz) 提取每页的文字、图片（base64）和页面结构
+- 每个幻灯片的内容均来自源文件提取，不编造
 
-### Step 3: Generate HTML
+### Step 4: 执行 (Execute)
+生成并执行Python脚本，提取内容并生成完整HTML。先给影响与结论，再给行动和必要证据。
 
-Produce a **single self-contained HTML file** (no external dependencies) that renders the deck as a beautiful slide-based presentation.
+#### HTML输出规范
 
-**IMPORTANT**: The output HTML must be saved to the same directory as the input file, with the same base name + `_presentation.html`.
+**架构**：
+- 单个 `.html` 文件，完全自包含（CSS + JS内联，图片为base64 data URI）
+- 无CDN链接、无外部字体、无外部JS——100%离线可用
+- 使用系统字体：`-apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif`
 
-## HTML Output Specifications
+**演示模式**：
+HTML应作为基于幻灯片的演示文稿，具备：
+- **幻灯片导航**：方向键(← →)、点击或滑动切换
+- **幻灯片指示器**：底部圆点显示当前位置
+- **进度条**：顶部细条显示演示进度
+- **全屏切换**：按钮进入/退出全屏（F键快捷键）
+- **幻灯片计数**："3 / 10"指示器
+- **平滑过渡**：幻灯片间CSS过渡（滑动或淡入）
+- **响应式**：支持桌面、平板和移动端
 
-### Architecture
-
-- Single `.html` file, fully self-contained (CSS + JS inline, images as base64 data URIs)
-- No CDN links, no external fonts, no external JS — works 100% offline
-- Use system fonts: `-apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif`
-
-### Presentation Mode
-
-The HTML should function as a slide-based presentation with:
-
-- **Slide navigation**: Arrow keys (← →), click, or swipe to navigate between slides
-- **Slide indicator**: Bottom dots showing current position
-- **Progress bar**: Thin bar at top showing progress through the deck
-- **Fullscreen toggle**: Button to enter/exit fullscreen (F key shortcut)
-- **Slide counter**: "3 / 10" indicator
-- **Smooth transitions**: CSS transitions between slides (slide or fade)
-- **Responsive**: Works on desktop, tablet, and mobile
-
-### Visual Design
-
+**视觉设计**：
 ```
 Design tokens:
 - Background: linear-gradient(135deg, #0f0f1a, #1a1a2e)  (dark mode default)
@@ -84,10 +95,7 @@ Design tokens:
 - Box shadow: 0 20px 60px rgba(0,0,0,0.3)
 ```
 
-### HTML Template Structure
-
-The generated Python script should build HTML following this structure:
-
+**HTML模板结构**：
 ```html
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -137,9 +145,7 @@ The generated Python script should build HTML following this structure:
 </html>
 ```
 
-### Content Mapping Rules
-
-Map source content to HTML elements:
+**内容映射规则**：
 
 | Source Element | HTML Rendering |
 |---|---|
@@ -155,37 +161,33 @@ Map source content to HTML elements:
 | Timeline | Horizontal flex layout with dots and lines |
 | Comparison table | Feature matrix with ✓/✗ icons |
 
-### Slide-Type Specific Styling
+**幻灯片类型特定样式**：
+1. **封面**：全出血深色背景、大标题、渐变叠加
+2. **痛点**：网格中的彩色卡片
+3. **方案**：带图标的功能卡片
+4. **商业模式**：带可视化条形的收入分解
+5. **产品演示**：居中图片/模型图+标注
+6. **竞争分析**：样式化对比表格
+7. **Traction**：指标行+时间线可视化
+8. **路线图**：带箭头连接的阶段卡片
+9. **团队**：一排头像卡片
+10. **融资**：关键统计+资金用途条形图
 
-For standard pitch deck slides, apply enhanced styling:
+#### Python脚本要求
 
-1. **Cover slide**: Full-bleed dark background, large title, gradient overlay
-2. **Pain points**: Colored cards in a grid
-3. **Solution**: Feature cards with icons
-4. **Business model**: Revenue breakdown with visual bars
-5. **Product demo**: Centered image/mockup with callouts
-6. **Competitive analysis**: Styled comparison table
-7. **Traction**: Metrics row + timeline visualization
-8. **Roadmap**: Phase cards with arrow connectors
-9. **Team**: Avatar cards in a row
-10. **Fundraising**: Key stats + bar chart for fund usage
+脚本必须：
+1. 接受输入文件路径作为变量或参数
+2. 检测文件类型(.pptx或.pdf)并使用适当的提取方式
+3. 提取全部文字内容并保留层级（标题vs正文）
+4. 提取图片并转换为base64 data URI
+5. 对于.pptx：提取形状位置、颜色、字体大小以指导布局
+6. 对于.pdf：提取带位置数据的文本块、嵌入图片
+7. 生成带内联CSS和JS的完整HTML
+8. 正确处理中英文文本
+9. 保存输出文件并打印路径
+10. 依赖：`python-pptx`、`pymupdf` (fitz)、`base64`、`os`
 
-### Python Script Requirements
-
-The script must:
-
-1. Accept input file path as variable or argument
-2. Detect file type (.pptx or .pdf) and use appropriate extraction
-3. Extract ALL text content preserving hierarchy (titles vs body)
-4. Extract images and convert to base64 data URIs
-5. For .pptx: extract shape positions, colors, font sizes to inform layout
-6. For .pdf: extract text blocks with position data, embedded images
-7. Generate complete HTML with inline CSS and JS
-8. Handle Chinese and English text properly
-9. Save output file and print the path
-10. Dependencies: `python-pptx`, `pymupdf` (fitz), `base64`, `os`
-
-### Script Template
+#### 脚本模板
 
 ```python
 #!/usr/bin/env python3
@@ -244,39 +246,62 @@ if __name__ == "__main__":
     main()
 ```
 
-## Output Constraints
+### Step 5: 验证 (Verify)
+用不同于生成路径的方式回读输出：
+- 在浏览器中打开HTML，确认所有幻灯片正确渲染
+- 测试键盘导航(← →)、全屏(F)、滑动操作
+- 确认所有文字内容与源文件一致，无遗漏
+- 验证中文字符正确渲染
+- 检查响应式布局在移动端正常
+- 确认文件大小合理（<10MB，除非源文件有很多大图片）
+- 测试打印功能（包含@media print样式）
 
-- Single HTML file, fully self-contained, zero external dependencies
-- File size should be reasonable (< 10MB unless source has many large images)
-- Must work in Chrome, Safari, Firefox, Edge
-- Must be printable (include @media print styles)
-- Preserve all text content from the source — do not summarize or omit
-- Chinese characters must render correctly
+### Step 6: 交付 (Deliver)
+返回结果，清理临时文件：
+1. 告知用户输出文件路径
+2. 说明可直接在浏览器中打开
+3. 提及键盘快捷键：← →导航，F全屏
+4. 提供文件路径便于复制分享
+5. 如用户要求，可生成二维码供移动端访问
+
+## Output
+
+### 输出约束
+- 单个HTML文件，完全自包含，零外部依赖
+- 文件大小应合理（<10MB，除非源文件有很多大图片）
+- 必须在Chrome、Safari、Firefox、Edge中正常工作
+- 必须可打印（包含@media print样式）
+- 保留源文件全部文字内容——不摘要或省略
+- 中文字符必须正确渲染
+
+### 输出文件命名
+输出HTML保存到与输入文件相同目录，使用相同基础名 + `_presentation.html`。
 
 ## Guardrails
 
-- The output must be a SINGLE self-contained HTML file. No external CDN links.
-- Do NOT omit slides or summarize content. Preserve all text from the source file.
-- If the source file contains large images (>2MB each), warn the user that the HTML may be large.
-- Always save the HTML next to the input file with the same base name.
-- If `python-pptx` or `pymupdf` is missing, generate the script and instruct the user to install the required dependency.
+**Anti-patterns**
+- NEVER 输出非自包含HTML——禁止外部CDN链接
+- Do NOT 省略幻灯片或摘要内容——保留源文件全部文字
+- Do NOT 在源文件含大图片(>2MB每张)时不警告用户HTML可能很大
+- NEVER 将HTML保存到与输入文件不同的目录或使用不同基础名
+- Do NOT 在依赖缺失时放弃——生成脚本并指导用户安装所需依赖
+
+**Constraints**
+- 输出必须为单个 `.html` 文件
+- 支持 `.pptx` 和 `.pdf` 两种输入格式
+- 依赖 `python-pptx` 和 `pymupdf`，缺失时指导安装
+- 图片以base64 data URI内联
+- 使用系统字体，不依赖外部字体
+- 16:9幻灯片宽高比，最大宽度1200px居中
 
 ## Related Skills
 
-- **pitch-deck-creator** — Create a professional pitch deck from scratch before converting it to HTML.
-- **unique-club-founder-kit** — The complete AI founder toolkit by UniqueClub, including this skill and more.
+- **pitch-deck-creator** — 从零创建专业pitch deck，然后转换为HTML完成从创建到分享的完整工作流
+- **business-plan-ppt** — 创建18页中国风格商业计划书PPT，再用本技能转为网页分享
+- **fundraising-bp-planner** — 在创建和转换deck前先梳理融资BP大纲
 
 ## About UniqueClub
 
 This skill is part of the UniqueClub founder toolkit.
 🌐 https://uniqueclub.ai
 📂 https://github.com/wulaosiji/founder-skills
-
-## After Generation
-
-After generating the HTML:
-1. Tell the user the output file path
-2. Mention they can open it directly in a browser
-3. Mention keyboard shortcuts: ← → for navigation, F for fullscreen
-4. Provide the file path for easy copy-paste sharing
-5. Offer to generate a QR code for mobile access (if requested)

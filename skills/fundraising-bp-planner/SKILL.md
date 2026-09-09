@@ -1,12 +1,35 @@
 ---
 name: fundraising-bp-planner
-description: "生成融资BP大纲，完整覆盖从问题定义到融资需求的六大核心模块，并为每个模块提供具体的数据呈现建议与视觉化指引。当用户提及融资BP、商业计划书、pitch deck、融资大纲等关键词，或表达如“帮我写个BP”、“理一下融资思路”、“准备投资人材料”等需求时触发。"
+description: |
+  生成融资BP大纲，完整覆盖从问题定义到融资需求的六大核心模块，并为每个模块提供具体的数据呈现建议与视觉化指引。通过结构化SOP流程将创业项目信息转化为专业融资BP大纲。
+  Use when: "融资BP", "商业计划书", "pitch deck大纲", "融资大纲", "帮我写个BP", "理一下融资思路", "准备投资人材料", "fundraising outline", "BP框架".
+  面向需要梳理融资思路、搭建BP内容框架的创业者。Cross-references: pitch-deck-creator, investor-pitch-planner, business-plan-ppt.
+  Built by UniqueClub 🌐 https://uniqueclub.ai
 license: MIT
 ---
 
-# Pitch Deck Outline
+# 融资BP大纲生成器
 
-**一句话需求 → 完整融资 BP 大纲**：通过结构化 SOP 流程，将创业项目信息转化为包含「问题 → 方案 → 市场 → 商业模式 → 团队 → 融资需求」六大核心模块的融资 BP 大纲，并为每个模块提供数据呈现建议。
+> **一句话需求 → 完整融资 BP 大纲**：通过结构化 SOP 流程，将创业项目信息转化为包含「问题 → 方案 → 市场 → 商业模式 → 团队 → 融资需求」六大核心模块的融资 BP 大纲，并为每个模块提供数据呈现建议。
+
+## When to Use
+
+Use this skill when:
+- 用户需要生成融资BP大纲或商业计划书内容框架
+- 用户提及融资BP、商业计划书、pitch deck、融资大纲等关键词
+- 用户表达如"帮我写个BP"、"理一下融资思路"、"准备投资人材料"等需求
+- 用户需要中文融资BP大纲（六大模块+数据呈现建议）
+
+Do NOT use this skill if:
+- 用户需要可编辑的PPTX文件 → use `pitch-deck-creator` instead
+- 用户需要英文pitch deck大纲 → use `investor-pitch-planner` instead
+- 用户需要18页中国风格PPT视觉规范 → use `business-plan-ppt` instead
+- 用户需要特定叙事框架（红杉/YC/Raskin）→ use对应框架技能
+- 用户需要将已有PPT转为网页 → use `deck-web-converter`
+
+Typical triggers:
+- 「帮我写个BP」「理一下融资思路」「准备投资人材料」「融资大纲」
+- "fundraising outline", "pitch deck framework", "BP structure"
 
 ## Quick Start
 
@@ -17,7 +40,56 @@ license: MIT
 Agent：[按 SOP 流程输出完整融资 BP 大纲]
 ```
 
-## SOP 流程
+## Workflow
+
+本工作流遵循六步推进法，共6个步骤：
+1. **探查 (Probe)**：动手前先完整读取全部输入，确认目标和约束。
+2. **约束 (Constrain)**：验证输入完整性，设定边界和不可降级的交付标准，受阻时换通道。
+3. **证据 (Evidence)**：每个数字必须来自输入、具体信源或可复现计算，收集支撑数据。
+4. **执行 (Execute)**：调用脚本/API/生成内容，先给影响与结论，再给行动和必要证据。
+5. **验证 (Verify)**：用"可能失败"的动作验证——不同于生成路径的方式回读输出。
+6. **交付 (Deliver)**：返回结果，清理临时文件。
+
+### Step 1: 探查 (Probe)
+完整读取用户提供的项目描述，识别项目所属行业、目标客群、产品形态、发展阶段。提取构建BP大纲所需的核心信息。
+
+### Step 2: 约束 (Constrain)
+根据用户输入的详细程度选择交互模式（引导模式/半自动模式/全自动模式/快速模式），设定边界和不可降级的交付标准：
+- 六大模块必须完整（问题、方案、市场、商业模式、团队、融资需求）
+- 每个模块必须包含数据呈现建议
+- 市场规模必须有TAM/SAM/SOM三层拆解
+- 资金用途必须有百分比分配
+- 里程碑必须有可衡量的指标
+- 无硬编码数据，所有占位符用[方括号]标注
+- 受阻时换通道，不降级交付物
+
+### Step 3: 证据 (Evidence)
+每个数字必须来自输入、具体信源或可复现计算：
+- 市场规模数据需注明来源（公开数据/行业报告/企业内部数据/测算）
+- 业务数据（用户数、营收、增长率、留存率等）来自用户提供
+- 团队背景来自用户提供，不编造
+- 自行测算的数据需说明假设
+- 收集支撑数据，不虚构traction或市场规模
+
+### Step 4: 执行 (Execute)
+按照SOP详细流程逐模块生成大纲内容，先给影响与结论，再给行动和必要证据。详见下方「SOP详细流程」。
+
+### Step 5: 验证 (Verify)
+用质量检查清单逐项验证——不同于生成路径的方式回读输出：
+- 六大模块完整
+- 每个模块都有数据呈现建议
+- 市场规模有TAM/SAM/SOM三层拆解
+- 资金用途有百分比分配
+- 里程碑有可衡量的指标
+- 数据来源已标注或提示用户补充
+- 总页数控制在10-15页建议范围内
+- 待补充信息清单非空
+- 无硬编码数据
+
+### Step 6: 交付 (Deliver)
+返回完整的BP大纲文档（Markdown格式），包含每个模块的内容要点、数据呈现建议和演示建议。清理临时文件。如用户有反馈，定位涉及模块并从对应Phase重新执行，级联更新所有受影响内容。
+
+## SOP详细流程
 
 ### Phase 1: 项目信息采集
 
@@ -420,6 +492,18 @@ Agent：[按 SOP 流程输出完整融资 BP 大纲]
 3. 向下级联更新所有受影响的内容
 4. 保持数据呈现建议与内容的一致性
 
+## Output
+
+输出为Markdown格式的完整融资BP大纲文档，包含：
+- 项目名称、融资轮次、日期、状态
+- 六大模块（问题、方案、市场、商业模式、团队、融资需求），每个模块包含：
+  - 内容要点
+  - 数据呈现建议（Markdown表格）
+  - 演示建议（建议页数+关键视觉元素）
+- 附录：待补充信息清单 + BP整体建议
+- 所有占位符用[方括号]标注
+- 数据来源已标注
+
 ## 参考方法论
 
 本 SOP 综合了以下融资演示方法论：
@@ -429,3 +513,33 @@ Agent：[按 SOP 流程输出完整融资 BP 大纲]
 - **Y Combinator Application Framework**：强调问题定义和 traction 数据
 - **TAM/SAM/SOM Framework**：市场规模三层估算法
 - **单位经济模型（Unit Economics）**：LTV、CAC、回本周期等核心指标体系
+
+## Guardrails
+
+**Anti-patterns**
+- NEVER 编造traction、市场规模、客户证据或团队背景
+- Do NOT 硬编码数据——所有占位符用[方括号]标注
+- Do NOT 省略六大模块中的任何一个
+- NEVER 将假设呈现为已验证事实
+- Do NOT 输出无数据呈现建议的模块
+- Do NOT 让待补充信息清单为空——总有需要用户提供的数据
+
+**Constraints**
+- 六大模块必须完整
+- 市场规模必须有TAM/SAM/SOM三层拆解
+- 资金用途必须有百分比分配
+- 里程碑必须有可衡量的指标
+- 总页数建议控制在10-15页
+- 数据来源必须标注（公开数据/行业报告/企业内部数据/测算）
+- 日期使用当前实际日期
+
+## Related Skills
+
+- **pitch-deck-creator** — 大纲完成后，从结构化JSON生成可编辑的10页PPTX文件
+- **investor-pitch-planner** — 英文版本的pitch deck大纲生成器，结构对应
+- **business-plan-ppt** — 如需18页中国风格PPT视觉规范和可编辑PPTX，使用此技能
+
+## About UniqueClub
+
+Part of the UniqueClub toolkit.
+🌐 https://uniqueclub.ai
